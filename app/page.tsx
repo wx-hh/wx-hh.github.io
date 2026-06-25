@@ -1,59 +1,46 @@
-import dynamic from "next/dynamic";
 import Navbar from "@/components/core/Navbar";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import GlobalProjects from "@/components/GlobalProjects";
-import Timeline from "@/components/Timeline";
-import Projects from "@/components/Projects";
-import VibeCoding from "@/components/VibeCoding";
-import Advantages from "@/components/Advantages";
-import Contact from "@/components/Contact";
-import CursorGlow from "@/components/backgrounds/CursorGlow";
-
-// 动态导入 3D 背景,避免阻塞首屏
-const Background3D = dynamic(() => import("@/components/Background3D"), {
-  ssr: false,
-});
-
-// 技能雷达图客户端组件
-import SkillsSection from "@/components/SkillsSection";
+import Loading from "@/components/sections/Loading";
+import Hero from "@/components/sections/Hero";
+import About from "@/components/sections/About";
+import Numbers from "@/components/sections/Numbers";
+import Skills from "@/components/sections/Skills";
+import Timeline from "@/components/sections/Timeline";
+import Projects from "@/components/sections/Projects";
+import VibeCoding from "@/components/sections/VibeCoding";
+import Advantages from "@/components/sections/Advantages";
+import Contact from "@/components/sections/Contact";
+import Footer from "@/components/sections/Footer";
+import SectionDivider from "@/components/core/SectionDivider";
 
 export default function Home() {
   return (
     <main className="relative min-h-screen overflow-x-hidden bg-ink-900 text-stone-100">
-      {/* 3D 粒子背景 */}
-      <Background3D />
-
-      {/* 导航 */}
+      <Loading />
       <Navbar />
 
-      {/* 内容 */}
       <div className="relative z-10">
         <Hero />
+        <SectionDivider variant="wire" />
         <About />
-        <GlobalProjects />
-        <SkillsSection />
+        <SectionDivider variant="wire" />
+        <Numbers />
+        <SectionDivider variant="wire" />
+        <Skills />
+        <SectionDivider variant="wire" />
         <Timeline />
+        <SectionDivider variant="wire" />
         <Projects />
+        <SectionDivider variant="slash" />
         <VibeCoding />
+        <SectionDivider variant="wave" />
         <Advantages />
+        <SectionDivider variant="wire" />
         <Contact />
       </div>
 
-      {/* 页脚 */}
-      <footer className="relative z-10 border-t border-ink-700/50 bg-ink-900/80 backdrop-blur-sm py-8">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-sm text-stone-500">
-            © 2026 Your Name · Built with{" "}
-            <span className="text-accent-amber">Next.js</span> +{" "}
-            <span className="text-accent-emerald">Three.js</span> ·{" "}
-            <span className="font-display italic">Vibe Coding in action</span>
-          </p>
-        </div>
-      </footer>
-
-      {/* 鼠标光晕 - 简洁优雅 */}
-      <CursorGlow />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </main>
   );
 }
