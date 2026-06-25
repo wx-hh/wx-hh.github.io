@@ -1,5 +1,15 @@
+import type {
+  PersonalInfo,
+  Stat,
+  Skill,
+  RadarPoint,
+  Experience,
+  Project,
+  Advantage,
+} from "@/types/resume";
+
 // 简历数据 - 所有内容统一在此管理
-export const personalInfo = {
+export const personalInfo: PersonalInfo = {
   name: "北城慌",
   title: "高级前端开发工程师",
   subtitle: "数据可视化方向 / Vibe Coding 实践者",
@@ -11,16 +21,18 @@ export const personalInfo = {
   summary:
     "六年 Web 前端开发经验,专注数据可视化与大屏方向 3 年以上。主导过 3 个百万级数据可视化项目,深度掌握 ECharts 全家桶、echarts-gl、Three.js、Cesium 3D 开发。在前端工程化、性能优化、多端开发领域有完整项目经验。近半年积极实践 Vibe Coding 工作流,独立完成从产品设计到上线的完整 B 端产品。",
   avatar: "/avatar.svg",
+  status: "在职 · 考虑新机会",
+  availability: "可 1 个月内到岗",
 };
 
-export const stats = [
+export const stats: Stat[] = [
   { label: "工作经验", value: 6, suffix: "年", color: "from-amber-500 to-orange-600" },
   { label: "主导项目", value: 30, suffix: "+", color: "from-emerald-500 to-teal-600" },
   { label: "服务用户", value: 8000, suffix: "+", color: "from-rose-500 to-red-700" },
   { label: "代码提交", value: 12000, suffix: "+ 行", color: "from-lime-500 to-emerald-700" },
 ];
 
-export const skills = [
+export const skills: Skill[] = [
   { name: "Vue 3 / Vue 2", level: 95, category: "前端框架" },
   { name: "React 18", level: 90, category: "前端框架" },
   { name: "TypeScript", level: 88, category: "前端框架" },
@@ -35,7 +47,7 @@ export const skills = [
   { name: "AI 工程化 (Cursor/Claude)", level: 90, category: "前沿" },
 ];
 
-export const radarData = [
+export const radarData: RadarPoint[] = [
   { skill: "前端开发", value: 95 },
   { skill: "数据可视化", value: 95 },
   { skill: "3D 开发", value: 85 },
@@ -46,13 +58,14 @@ export const radarData = [
   { skill: "团队协作", value: 88 },
 ];
 
-export const experiences = [
+export const experiences: Experience[] = [
   {
     company: "上海众调信息科技有限公司",
     role: "高级前端开发工程师",
     period: "2025.07 - 至今",
     description: "主导 Vibe Coding 独立项目研发,以 AI 辅助编程完成销售过程管理诊断系统从产品设计到上线部署全流程。",
     color: "from-amber-500 to-orange-600",
+    tech: [],
   },
   {
     company: "用友汽车信息科技(上海)股份有限公司",
@@ -60,6 +73,7 @@ export const experiences = [
     period: "2024.10 - 2025.05",
     description: "主导 Jeep 小程序 / APP 重构,负责运营活动功能开发与多端适配,持续维护至业务稳定。",
     color: "from-emerald-500 to-teal-600",
+    tech: [],
   },
   {
     company: "安吉加加信息技术有限公司",
@@ -67,10 +81,11 @@ export const experiences = [
     period: "2020.09 - 2024.10",
     description: "主导展厅大屏、HR 数据中心、管理层看板等多个数据可视化项目,负责从 PC、H5 到小程序多端开发,从初级成长为可视化方向主程。",
     color: "from-lime-500 to-emerald-700",
+    tech: [],
   },
 ];
 
-export const projects = [
+export const projects: Project[] = [
   {
     id: 1,
     title: "驾驶舱管理系统",
@@ -166,7 +181,7 @@ export const projects = [
   },
 ];
 
-export const advantages = [
+export const advantages: Advantage[] = [
   {
     icon: "🎯",
     title: "数据可视化深耕",
@@ -192,4 +207,11 @@ export const advantages = [
     title: "跨团队协作",
     desc: "与产品、设计、后端、UED 高效协作,具备带新人经验",
   },
+];
+
+export const loaderQuotes: string[] = [
+  "正在召唤粒子...",
+  "数据可视化 · 让数字说话",
+  "Vibe Coding · AI 协作开发",
+  "Six years. One story.",
 ];
