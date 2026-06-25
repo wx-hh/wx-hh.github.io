@@ -65,7 +65,7 @@ export const experiences: Experience[] = [
     period: "2025.07 - 至今",
     description: "主导 Vibe Coding 独立项目研发,以 AI 辅助编程完成销售过程管理诊断系统从产品设计到上线部署全流程。",
     color: "from-amber-500 to-orange-600",
-    tech: [],
+    tech: ["Next.js", "TypeScript", "Prisma", "Vercel AI SDK"],
   },
   {
     company: "用友汽车信息科技(上海)股份有限公司",
@@ -73,7 +73,7 @@ export const experiences: Experience[] = [
     period: "2024.10 - 2025.05",
     description: "主导 Jeep 小程序 / APP 重构,负责运营活动功能开发与多端适配,持续维护至业务稳定。",
     color: "from-emerald-500 to-teal-600",
-    tech: [],
+    tech: ["Uni-app", "Vue 2", "微信小程序"],
   },
   {
     company: "安吉加加信息技术有限公司",
@@ -81,7 +81,7 @@ export const experiences: Experience[] = [
     period: "2020.09 - 2024.10",
     description: "主导展厅大屏、HR 数据中心、管理层看板等多个数据可视化项目,负责从 PC、H5 到小程序多端开发,从初级成长为可视化方向主程。",
     color: "from-lime-500 to-emerald-700",
-    tech: [],
+    tech: ["Vue 2", "ECharts", "React", "微信小程序"],
   },
 ];
 
