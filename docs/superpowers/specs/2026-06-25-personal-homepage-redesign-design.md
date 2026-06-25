@@ -24,7 +24,13 @@
 - `data/resume.ts` 数据结构演进
 - 引入新依赖: gsap / @gsap/react / lenis / @react-three/postprocessing
 - 性能 / 可访问性 / Reduced-motion 支持
-- 删除冗余: `SkillsRadar.tsx`, `Projects.tsx`(旧), `GlobalProjects.tsx`, `Hero3D.tsx`, `Earth3D.tsx`, `Background3D.tsx`(原全局粒子), `SectionBackgrounds.tsx`
+- 删除冗余旧文件(被新结构中的对应组件取代):
+  - `SkillsRadar.tsx` → 由 `sections/Skills.tsx` 取代
+  - `Projects.tsx`(旧) → 由 `sections/Projects.tsx`(新) 取代
+  - `GlobalProjects.tsx` → 删除, 内容并入 `sections/Projects.tsx`
+  - `Hero3D.tsx` / `Earth3D.tsx` → 由 `effects/HeroScene.tsx` 统一取代
+  - `Background3D.tsx`(原全局粒子) → 删除, 不再使用全局粒子背景
+  - `components/backgrounds/SectionBackgrounds.tsx` → 删除
 
 ### 范围外
 - 亮色 / 暗色主题切换(暂只做暗色)
@@ -41,11 +47,9 @@
 | `gsap` | ^3.12 | 滚动时间线 |
 | `@gsap/react` | ^2.1 | React 集成 |
 | `lenis` | ^1.1 | 平滑滚动 |
-| `@react-three/postprocessing` | ^2.16 | 3D 后期(仅备选, 默认不启用) |
 
 ### 移除
-- `@react-three/drei` 不再需要, 但保留(后续可能用到几个工具)
-- 其它依赖保持不变
+- 其它依赖保持不变(`@react-three/drei` 后续用到时再装, 不提前引入)
 
 ### 锁定
 - 框架: Next.js 14 (App Router)
@@ -88,7 +92,6 @@ personal-homepage/
 │   ├── effects/                # 装饰性 3D / Canvas
 │   │   ├── HeroScene.tsx       # 替换原 Background3D, 仅 Hero 内
 │   │   └── WireTransition.tsx  # 区块间线条动画
-│   └── effects/visuals/        # (预留) 其它小装饰
 ├── data/
 │   └── resume.ts               # 数据源
 ├── types/
