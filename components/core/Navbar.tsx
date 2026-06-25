@@ -2,13 +2,14 @@
 
 import { useState, useEffect } from "react";
 import { Menu, X, Github, Mail } from "lucide-react";
+import { personalInfo } from "@/data/resume";
 
 const navItems = [
   { label: "关于", href: "#about" },
   { label: "技能", href: "#skills" },
   { label: "经历", href: "#timeline" },
   { label: "项目", href: "#projects" },
-  { label: "Vibe Coding", href: "#vibe" },
+  { label: "Vibe", href: "#vibe" },
   { label: "联系", href: "#contact" },
 ];
 
@@ -31,48 +32,47 @@ export default function Navbar() {
       }`}
     >
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-        {/* Logo */}
         <a
           href="#"
           className="font-display font-bold text-xl tracking-tight"
         >
-          <span className="text-accent-amber">&lt;</span>
+          <span className="text-amber-500">&lt;</span>
           <span className="text-stone-100">北</span>
-          <span className="text-accent-amber"> /&gt;</span>
+          <span className="text-amber-500"> /&gt;</span>
         </a>
 
-        {/* 桌面导航 */}
         <div className="hidden md:flex items-center gap-8">
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-sm text-stone-400 hover:text-accent-amber transition-colors duration-200"
+              className="text-sm text-stone-400 hover:text-amber-500 transition-colors"
             >
               {item.label}
             </a>
           ))}
           <div className="flex items-center gap-3 ml-4">
             <a
-              href="https://github.com/username"
+              href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-stone-400 hover:text-accent-amber transition-colors"
+              className="text-stone-400 hover:text-amber-500 transition-colors"
               aria-label="GitHub"
             >
               <Github size={18} />
             </a>
-            <a
-              href="mailto:your.email@example.com"
-              className="text-stone-400 hover:text-accent-amber transition-colors"
-              aria-label="Email"
-            >
-              <Mail size={18} />
-            </a>
+            {personalInfo.email && (
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="text-stone-400 hover:text-amber-500 transition-colors"
+                aria-label="Email"
+              >
+                <Mail size={18} />
+              </a>
+            )}
           </div>
         </div>
 
-        {/* 移动端菜单按钮 */}
         <button
           className="md:hidden text-stone-100"
           onClick={() => setOpen(!open)}
@@ -82,7 +82,6 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* 移动端菜单 */}
       {open && (
         <div className="md:hidden bg-ink-900/95 backdrop-blur-md border-t border-ink-700/50">
           <div className="container mx-auto px-4 py-4 flex flex-col gap-3">
@@ -91,7 +90,7 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="text-stone-300 hover:text-accent-amber transition-colors py-2"
+                className="text-stone-300 hover:text-amber-500 transition-colors py-2"
               >
                 {item.label}
               </a>

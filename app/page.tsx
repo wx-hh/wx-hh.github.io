@@ -1,5 +1,5 @@
 import dynamic from "next/dynamic";
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/core/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import GlobalProjects from "@/components/GlobalProjects";
