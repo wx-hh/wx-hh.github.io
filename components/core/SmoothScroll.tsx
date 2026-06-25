@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, createContext, useContext } from "react";
+import { useEffect, useState, createContext, useContext } from "react";
 import Lenis from "lenis";
 import { useReducedMotion } from "@/lib/motion";
 
@@ -21,33 +21,33 @@ interface SmoothScrollProps {
 }
 
 export default function SmoothScroll({ children }: SmoothScrollProps) {
-  const lenisRef = useRef<Lenis | null>(null);
+  const [lenis, setLenis] = useState<Lenis | null>(null);
   const reduced = useReducedMotion();
 
   useEffect(() => {
     if (reduced) return;
-    const lenis = new Lenis({
+    const instance = new Lenis({
       lerp: 0.1,
       wheelMultiplier: 1,
     });
-    lenisRef.current = lenis;
+    setLenis(instance);
 
     let rafId: number;
     function raf(time: number) {
-      lenis.raf(time);
+      instance.raf(time);
       rafId = requestAnimationFrame(raf);
     }
     rafId = requestAnimationFrame(raf);
 
     return () => {
       cancelAnimationFrame(rafId);
-      lenis.destroy();
-      lenisRef.current = null;
+      instance.destroy();
+      setLenis(null);
     };
   }, [reduced]);
 
   return (
-    <SmoothScrollContext.Provider value={{ lenis: lenisRef.current }}>
+    <SmoothScrollContext.Provider value={{ lenis }}>
       {children}
     </SmoothScrollContext.Provider>
   );
