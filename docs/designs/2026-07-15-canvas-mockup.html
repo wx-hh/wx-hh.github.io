@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Direction A · Dashboard is the Portfolio · Canvas Mockup</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --panel: #131826;
+    --panel-2: #1a2030;
+    --border: #1f2937;
+    --border-2: #2d3748;
+    --amber: #f59e0b;
+    --cyan: #06b6d4;
+    --rose: #f43f5e;
+    --lime: #84cc16;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --dim: #4b5563;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #050810;
+    color: var(--text);
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 20px 60px;
+    min-height: 100vh;
+  }
+  header {
+    width: 100%;
+    max-width: 1440px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  h1 {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  h1 .accent { color: var(--amber); }
+  .meta {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .canvas-wrap {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.5), 0 0 0 1px rgba(245,158,11,0.06);
+  }
+  canvas { display: block; max-width: 100%; height: auto; }
+  .notes {
+    width: 100%;
+    max-width: 1440px;
+    margin-top: 28px;
+    padding: 20px 24px;
+    border: 1px dashed var(--border-2);
+    border-radius: 4px;
+    line-height: 1.7;
+    font-size: 12px;
+    color: var(--muted);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 32px;
+  }
+  .notes h3 {
+    grid-column: 1 / -1;
+    color: var(--amber);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .notes strong { color: var(--text); font-weight: 600; }
+  .notes code {
+    color: var(--cyan);
+    background: rgba(6,182,212,0.08);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+  }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Dashboard <span class="accent">is the</span> Portfolio</h1>
+    <div class="meta">Direction A · Canvas mockup · 1440 × 900</div>
+  </header>
+  <div class="canvas-wrap">
+    <canvas id="c" width="1440" height="900"></canvas>
+  </div>
+  <div class="notes">
+    <h3>设计取舍 · 设计原则不是装饰,是主张</h3>
+    <div><strong>主体</strong>:北城慌,数据可视化方向前端工程师,6 年经验,上海</div>
+    <div><strong>页面唯一职责</strong>:用"页面本身就是可视化大屏"证明"我是数据可视化工程师"</div>
+    <div><strong>标志性元素</strong>:每个卡片都是真图表,不是"图标+文字"</div>
+    <div><strong>调色板</strong>:<code>#0a0e1a</code> 深海军黑 · <code>#f59e0b</code> 琥珀强调 · <code>#06b6d4</code> 数据青</div>
+    <div><strong>字体</strong>:Bricolage Grotesque(展示)· Manrope(正文)· JetBrains Mono(数据)</div>
+    <div><strong>布局</strong>:6 列不对称 Bento,KPI 顶栏 + 仪表盘主体</div>
+    <div><strong>主动承担的风险</strong>:放弃"亲切的作品集"语气,接受 BI 工具密度 — 让专业感大于亲和感</div>
+    <div><strong>刻意不做</strong>:章节序号 — 信息架构本身就是顺序,标签冗余</div>
+  </div>
+
+<script>
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+const W = 1440, H = 900;
+
+// ============ TOKENS ============
+const C = {
+  bg: '#0a0e1a',
+  bg2: '#131826',
+  bg3: '#1a2030',
+  border: '#1f2937',
+  border2: '#2d3748',
+  amber: '#f59e0b',
+  amberDim: 'rgba(245,158,11,0.4)',
+  cyan: '#06b6d4',
+  cyanDim: 'rgba(6,182,212,0.4)',
+  rose: '#f43f5e',
+  lime: '#84cc16',
+  violet: '#a78bfa',
+  text: '#f3f4f6',
+  muted: '#9ca3af',
+  dim: '#4b5563',
+  dimmer: '#374151',
+};
+
+// ============ BACKGROUND ============
+// Subtle radial vignette for depth (data-tool feel, not flat dark)
+const grd = ctx.createRadialGradient(W*0.5, H*0.3, 100, W*0.5, H*0.5, W*0.7);
+grd.addColorStop(0, '#10172a');
+grd.addColorStop(1, '#0a0e1a');
+ctx.fillStyle = grd;
+ctx.fillRect(0, 0, W, H);
+
+// Faint grid (BI tool signature)
+ctx.strokeStyle = 'rgba(245,158,11,0.025)';
+ctx.lineWidth = 1;
+for (let x = 0; x < W; x += 60) {
+  ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+}
+for (let y = 0; y < H; y += 60) {
+  ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+}
+
+// ============ HELPERS ============
+function panel(x, y, w, h, opts={}) {
+  const r = opts.radius ?? 6;
+  ctx.fillStyle = opts.fill ?? C.bg2;
+  roundRect(x, y, w, h, r);
+  ctx.fill();
+  ctx.strokeStyle = opts.border ?? C.border;
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  // inner top accent line (1px)
+  if (opts.accent) {
+    ctx.fillStyle = opts.accent;
+    ctx.fillRect(x, y, w, 1);
+  }
+}
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.lineTo(x+w-r, y); ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+  ctx.lineTo(x+w, y+h-r); ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+  ctx.lineTo(x+r, y+h); ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+  ctx.lineTo(x, y+r); ctx.quadraticCurveTo(x, y, x+r, y);
+  ctx.closePath();
+}
+function text(s, x, y, opts={}) {
+  ctx.fillStyle = opts.color ?? C.text;
+  ctx.font = `${opts.weight||400} ${opts.size||12}px ${opts.family||'JetBrains Mono, monospace'}`;
+  ctx.textAlign = opts.align || 'left';
+  ctx.textBaseline = opts.baseline || 'top';
+  ctx.fillText(s, x, y);
+}
+
+// ============ TOP NAV BAR (72px) ============
+ctx.fillStyle = 'rgba(10,14,26,0.85)';
+ctx.fillRect(0, 0, W, 72);
+ctx.strokeStyle = C.border;
+ctx.beginPath(); ctx.moveTo(0, 72); ctx.lineTo(W, 72); ctx.stroke();
+
+// Logo
+text('◢', 40, 22, { size: 22, color: C.amber, weight: 700 });
+text('北城慌', 70, 28, { size: 16, color: C.text, weight: 600, family: 'Bricolage Grotesque, sans-serif' });
+text('·', 138, 28, { size: 16, color: C.dim });
+text('data-viz.engineer', 152, 31, { size: 11, color: C.muted });
+
+// Nav (centered)
+const navItems = ['home', 'work', 'skills', 'timeline', 'projects', 'contact'];
+let navX = 460;
+navItems.forEach((label, i) => {
+  const active = i === 0;
+  text(label, navX, 32, {
+    size: 12, color: active ? C.amber : C.muted,
+    weight: active ? 600 : 400
+  });
+  if (active) {
+    ctx.fillStyle = C.amber;
+    ctx.fillRect(navX - 4, 56, ctx.measureText(label).width + 8, 2);
+  }
+  navX += ctx.measureText(label).width + 32;
+});
+
+// Status pill (right)
+const pillW = 168, pillH = 32, pillX = W - 40 - pillW, pillY = 20;
+ctx.fillStyle = 'rgba(132,204,22,0.1)';
+roundRect(pillX, pillY, pillW, pillH, 16); ctx.fill();
+ctx.strokeStyle = 'rgba(132,204,22,0.4)'; ctx.lineWidth = 1; ctx.stroke();
+// pulse dot
+ctx.fillStyle = C.lime;
+ctx.beginPath();
+ctx.arc(pillX + 16, pillY + pillH/2, 4, 0, Math.PI*2);
+ctx.fill();
+ctx.fillStyle = 'rgba(132,204,22,0.3)';
+ctx.beginPath();
+ctx.arc(pillX + 16, pillY + pillH/2, 8, 0, Math.PI*2);
+ctx.fill();
+text('OPEN TO WORK · 沪', pillX + 30, pillY + 9, { size: 11, color: C.lime, weight: 600 });
+
+// ============ KPI TICKER (72-160) ============
+const tickerY = 80, tickerH = 72;
+ctx.fillStyle = 'rgba(19,24,38,0.6)';
+ctx.fillRect(0, tickerY, W, tickerH);
+ctx.strokeStyle = C.border; ctx.beginPath();
+ctx.moveTo(0, tickerY + tickerH); ctx.lineTo(W, tickerY + tickerH); ctx.stroke();
+
+const kpis = [
+  { v: '6', u: 'yr', label: '工作经验', color: C.amber, spark: [10,14,12,18,16,22,20,26,24,30] },
+  { v: '30', u: '+',  label: '主导项目', color: C.cyan,  spark: [5,8,12,15,18,20,22,25,28,32] },
+  { v: '8K', u: '+',  label: '服务用户', color: C.rose,  spark: [20,22,25,28,32,35,38,42,48,52] },
+  { v: '12K', u: '+', label: '代码提交', color: C.lime,  spark: [8,12,18,22,26,30,36,40,46,52] },
+  { v: '3', u: '',    label: '百万级项目', color: C.amber, spark: [0,0,1,1,2,2,3,3,3,3] },
+  { v: '50', u: '+', label: 'GitHub Stars', color: C.violet, spark: [0,1,2,5,8,12,18,28,40,50] },
+];
+const kpiW = W / kpis.length;
+kpis.forEach((k, i) => {
+  const x = i * kpiW;
+  // divider
+  if (i > 0) {
+    ctx.strokeStyle = C.border;
+    ctx.beginPath(); ctx.moveTo(x, tickerY + 16); ctx.lineTo(x, tickerY + tickerH - 16); ctx.stroke();
+  }
+  const cx = x + 32, cy = tickerY + 22;
+  // value
+  text(k.v, cx, cy, { size: 32, color: k.color, weight: 700, family: 'Bricolage Grotesque, sans-serif' });
+  // unit
+  const vw = ctx.measureText(k.v).width;
+  text(k.u, cx + vw + 2, cy + 18, { size: 14, color: k.color });
+  // label
+  text(k.label.toUpperCase(), cx, cy + 38, { size: 9, color: C.dim, weight: 500 });
+  // sparkline
+  const sx = cx + 130, sy = cy + 4, sw = 80, sh = 28;
+  const max = Math.max(...k.spark), min = Math.min(...k.spark);
+  ctx.strokeStyle = k.color;
+  ctx.globalAlpha = 0.4;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  k.spark.forEach((v, j) => {
+    const px = sx + (j/(k.spark.length-1)) * sw;
+    const py = sy + sh - ((v-min)/(max-min||1)) * sh;
+    if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  });
+  ctx.stroke();
+  // spark fill
+  ctx.globalAlpha = 0.1;
+  ctx.fillStyle = k.color;
+  ctx.lineTo(sx + sw, sy + sh); ctx.lineTo(sx, sy + sh); ctx.closePath(); ctx.fill();
+  ctx.globalAlpha = 1;
+  // last point dot
+  const lastX = sx + sw, lastY = sy + sh - ((k.spark[k.spark.length-1]-min)/(max-min||1)) * sh;
+  ctx.fillStyle = k.color;
+  ctx.beginPath(); ctx.arc(lastX, lastY, 2.5, 0, Math.PI*2); ctx.fill();
+});
+
+// ============ BENTO GRID ============
+const gridX = 40, gridY = 176;
+const gridW = W - 80, gridH = H - gridY - 40; // 1360 x 684
+const gap = 16;
+const cols = 6, rows = 4;
+const colW = (gridW - gap*(cols-1)) / cols; // ~213
+const rowH = (gridH - gap*(rows-1)) / rows; // ~163
+
+function colSpan(start, span) { return { x: gridX + start*(colW+gap), w: colW*span + gap*(span-1) }; }
+function rowSpan(start, span) { return { y: gridY + start*(rowH+gap), h: rowH*span + gap*(span-1) }; }
+
+// ===== A. HERO IDENTITY (cols 0-2, rows 0-1) =====
+{
+  const X = colSpan(0, 3), Y = rowSpan(0, 2);
+  panel(X.x, X.y, X.w, Y.h, { accent: C.amber });
+
+  // Eyebrow
+  text('IDENTITY', X.x + 24, X.y + 22, { size: 10, color: C.amber, weight: 600 });
+  ctx.strokeStyle = C.border2; ctx.beginPath();
+  ctx.moveTo(X.x + 24, X.y + 42); ctx.lineTo(X.x + 100, X.y + 42); ctx.stroke();
+
+  // Name (huge)
+  text('北城慌', X.x + 24, X.y + 56, {
+    size: 72, weight: 700, color: C.text, family: 'Bricolage Grotesque, sans-serif'
+  });
+  // Title
+  text('高级前端开发工程师 · 数据可视化方向', X.x + 24, X.y + 150, {
+    size: 16, color: C.amber, weight: 500, family: 'Manrope, sans-serif'
+  });
+  // Subtitle
+  text('Vibe Coding 实践者 · 6 年经验 · 上海', X.x + 24, X.y + 176, {
+    size: 13, color: C.muted, family: 'Manrope, sans-serif'
+  });
+
+  // Divider
+  ctx.strokeStyle = C.border2; ctx.beginPath();
+  ctx.moveTo(X.x + 24, X.y + 210); ctx.lineTo(X.x + X.w - 24, X.y + 210); ctx.stroke();
+
+  // Bio
+  const bio = '主导过 3 个百万级数据可视化项目.\n深度掌握 ECharts · Three.js · Cesium 3D.\n近半年用 Vibe Coding 独立上线完整产品.';
+  bio.split('\n').forEach((line, i) => {
+    text(line, X.x + 24, X.y + 226 + i*22, {
+      size: 13, color: C.muted, family: 'Manrope, sans-serif'
+    });
+  });
+
+  // CTAs
+  const ctaY = X.y + Y.h - 56;
+  // primary
+  ctx.fillStyle = C.amber;
+  roundRect(X.x + 24, ctaY, 132, 40, 4); ctx.fill();
+  text('查看作品 →', X.x + 38, ctaY + 13, {
+    size: 13, color: '#0a0e1a', weight: 600, family: 'Manrope, sans-serif'
+  });
+  // secondary
+  ctx.strokeStyle = C.border2; ctx.lineWidth = 1;
+  roundRect(X.x + 168, ctaY, 96, 40, 4); ctx.stroke();
+  text('联系我', X.x + 182, ctaY + 13, {
+    size: 13, color: C.muted, weight: 500, family: 'Manrope, sans-serif'
+  });
+
+  // Right side: signature ornament (geometric line)
+  ctx.strokeStyle = C.amberDim;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  const ox = X.x + X.w - 96, oy = X.y + 56;
+  for (let i = 0; i < 4; i++) {
+    const cx = ox + (i % 2) * 36;
+    const cy = oy + Math.floor(i / 2) * 36;
+    ctx.moveTo(cx - 14, cy); ctx.lineTo(cx + 14, cy);
+    ctx.moveTo(cx, cy - 14); ctx.lineTo(cx, cy + 14);
+  }
+  ctx.stroke();
+}
+
+// ===== B. RADAR SKILLS (cols 3-5, row 0) =====
+{
+  const X = colSpan(3, 3), Y = rowSpan(0, 1);
+  panel(X.x, X.y, X.w, Y.h, { accent: C.cyan });
+
+  text('SKILLS RADAR', X.x + 24, X.y + 22, {
+    size: 10, color: C.cyan, weight: 600
+  });
+
+  // Radar chart
+  const cx = X.x + X.w * 0.35, cy = X.y + Y.h/2 + 16;
+  const r = Math.min(X.w*0.32, Y.h*0.38);
+  const axes = ['前端', '可视化', '3D', '工程化', '性能', 'AI'];
+  const values = [0.95, 0.95, 0.78, 0.88, 0.85, 0.92];
+
+  // grid (3 layers)
+  ctx.strokeStyle = C.border2; ctx.lineWidth = 1;
+  for (let layer = 1; layer <= 3; layer++) {
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2 - Math.PI/2;
+      const px = cx + Math.cos(a) * r * (layer/3);
+      const py = cy + Math.sin(a) * r * (layer/3);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath(); ctx.stroke();
+  }
+  // axes
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 - Math.PI/2;
+    ctx.strokeStyle = C.border;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+    ctx.stroke();
+  }
+  // data polygon
+  ctx.fillStyle = 'rgba(245,158,11,0.15)';
+  ctx.strokeStyle = C.amber; ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 - Math.PI/2;
+    const px = cx + Math.cos(a) * r * values[i];
+    const py = cy + Math.sin(a) * r * values[i];
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  // data points
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 - Math.PI/2;
+    const px = cx + Math.cos(a) * r * values[i];
+    const py = cy + Math.sin(a) * r * values[i];
+    ctx.fillStyle = C.amber;
+    ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI*2); ctx.fill();
+  }
+  // axis labels
+  ctx.fillStyle = C.muted;
+  ctx.font = '600 10px JetBrains Mono, monospace';
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 - Math.PI/2;
+    const lx = cx + Math.cos(a) * (r + 14);
+    const ly = cy + Math.sin(a) * (r + 14);
+    ctx.textAlign = 'center';
+    ctx.fillText(axes[i], lx, ly + 4);
+  }
+  ctx.textAlign = 'left';
+
+  // right side: skill list
+  const skills = [
+    {n: 'ECharts / 3D',   v: 95, c: C.amber},
+    {n: 'Vue / React',    v: 95, c: C.cyan},
+    {n: 'TypeScript',     v: 88, c: C.lime},
+    {n: '工程化 / 性能',  v: 90, c: C.rose},
+    {n: 'AI 协作',        v: 92, c: C.violet},
+  ];
+  const sx = X.x + X.w * 0.72;
+  skills.forEach((s, i) => {
+    const y = X.y + 50 + i * 22;
+    text(s.n, sx, y, { size: 10, color: C.muted });
+    // bar
+    ctx.fillStyle = C.border;
+    roundRect(sx, y + 12, 80, 4, 2); ctx.fill();
+    ctx.fillStyle = s.c;
+    roundRect(sx, y + 12, 80 * (s.v/100), 4, 2); ctx.fill();
+    text(`${s.v}`, sx + 90, y, { size: 10, color: s.c, weight: 600 });
+  });
+}
+
+// ===== C. AI TERMINAL (cols 3-5, row 1) =====
+{
+  const X = colSpan(3, 3), Y = rowSpan(1, 1);
+  panel(X.x, X.y, X.w, Y.h, { accent: C.violet });
+
+  text('VIBE CODING LIVE', X.x + 24, X.y + 22, {
+    size: 10, color: C.violet, weight: 600
+  });
+  text('AI 协作工作流 · 终端实录', X.x + 24, X.y + 38, {
+    size: 11, color: C.muted, family: 'Manrope, sans-serif'
+  });
+
+  // Terminal body
+  const tx = X.x + 24, ty = X.y + 64, tw = X.w - 48, th = Y.h - 88;
+  ctx.fillStyle = '#060912';
+  roundRect(tx, ty, tw, th, 4); ctx.fill();
+
+  // traffic lights
+  ['#f43f5e','#f59e0b','#84cc16'].forEach((col, i) => {
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(tx + 16 + i*16, ty + 18, 5, 0, Math.PI*2); ctx.fill();
+  });
+  text('~/vibe-coding · zsh', tx + 76, ty + 14, { size: 10, color: C.dim });
+
+  // terminal lines
+  const lines = [
+    { t: '$', text: '帮我做一个销售诊断系统', color: C.amber },
+    { t: '▸', text: '✓ 生成产品需求文档 (PRD.md)', color: C.lime },
+    { t: '▸', text: '✓ 搭建 Next.js + Prisma 脚手架', color: C.lime },
+    { t: '$', text: '加一个 AI 报告生成模块', color: C.amber },
+    { t: '▸', text: '✓ 集成 Vercel AI SDK · 6 维度就绪', color: C.lime },
+    { t: '▸', text: '✓ 部署成功 · v1.0.0 live', color: C.cyan },
+  ];
+  lines.forEach((l, i) => {
+    const ly = ty + 44 + i * 18;
+    text(l.t, tx + 16, ly, { size: 11, color: C.dim });
+    text(l.text, tx + 32, ly, { size: 11, color: l.color });
+  });
+  // cursor blink
+  ctx.fillStyle = C.amber;
+  ctx.fillRect(tx + 32, ty + 44 + 6*18, 7, 12);
+}
+
+// ===== D. TIMELINE RIVER (cols 0-2, row 2) =====
+{
+  const X = colSpan(0, 3), Y = rowSpan(2, 1);
+  panel(X.x, X.y, X.w, Y.h, { accent: C.rose });
+
+  text('JOURNEY · 2020 — NOW', X.x + 24, X.y + 22, {
+    size: 10, color: C.rose, weight: 600
+  });
+  text('主导项目里程碑 (2020 — 至今)', X.x + 24, X.y + 38, {
+    size: 11, color: C.muted, family: 'Manrope, sans-serif'
+  });
+
+  // River/stacked area chart
+  const chartX = X.x + 32, chartY = X.y + 80;
+  const chartW = X.w - 64, chartH = Y.h - 110;
+  const months = 24;
+  const streams = [
+    { name: '前端开发', data: [3,3,4,4,5,5,6,6,7,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8], c: C.amber },
+    { name: '数据可视化', data: [0,0,1,2,2,3,3,4,5,5,6,6,6,6,7,7,7,7,7,8,8,8,8,8], c: C.cyan },
+    { name: '3D / GIS',    data: [0,0,0,0,0,0,0,1,1,1,2,2,2,3,3,3,4,4,4,4,5,5,5,5], c: C.lime },
+    { name: 'AI 协作',     data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,3,5,7,9], c: C.violet },
+  ];
+
+  // baseline
+  ctx.strokeStyle = C.border; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(chartX, chartY + chartH); ctx.lineTo(chartX + chartW, chartY + chartH); ctx.stroke();
+
+  const maxVal = 12; // max stack height
+  const stackHeights = new Array(months).fill(0);
+  streams.forEach((s) => {
+    // fill area
+    ctx.fillStyle = s.c;
+    ctx.globalAlpha = 0.6;
+    ctx.beginPath();
+    s.data.forEach((v, i) => {
+      const x = chartX + (i / (months-1)) * chartW;
+      const yTop = chartY + chartH - ((stackHeights[i] + v) / maxVal) * chartH;
+      if (i === 0) ctx.moveTo(x, yTop); else ctx.lineTo(x, yTop);
+    });
+    for (let i = months-1; i >= 0; i--) {
+      const x = chartX + (i / (months-1)) * chartW;
+      const yBot = chartY + chartH - (stackHeights[i] / maxVal) * chartH;
+      ctx.lineTo(x, yBot);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    // update stack
+    s.data.forEach((v, i) => stackHeights[i] += v);
+  });
+
+  // x-axis labels
+  ['2020', '2021', '2022', '2023', '2024', '2025', '2026'].forEach((yr, i) => {
+    const x = chartX + (i / 6) * chartW;
+    text(yr, x - 14, chartY + chartH + 8, { size: 9, color: C.dim });
+  });
+
+  // legend (top right)
+  const lx = X.x + X.w - 24 - 200, ly = X.y + 50;
+  streams.forEach((s, i) => {
+    const x = lx + i * 50;
+    ctx.fillStyle = s.c;
+    ctx.fillRect(x, ly, 8, 8);
+    text(s.name, x + 12, ly, { size: 9, color: C.muted });
+  });
+}
+
+// ===== E. FEATURED PROJECT (cols 3-5, row 2) =====
+{
+  const X = colSpan(3, 3), Y = rowSpan(2, 1);
+  panel(X.x, X.y, X.w, Y.h, { accent: C.lime });
+
+  // vibe tag
+  ctx.fillStyle = 'rgba(244,63,94,0.12)';
+  roundRect(X.x + 24, X.y + 24, 110, 22, 11); ctx.fill();
+  text('🤖 VIBE CODING', X.x + 36, X.y + 30, {
+    size: 10, color: C.rose, weight: 600
+  });
+
+  text('销售过程管理诊断系统', X.x + 24, X.y + 60, {
+    size: 22, color: C.text, weight: 700, family: 'Bricolage Grotesque, sans-serif'
+  });
+  text('独立开发 · 2 个月从 0 到 1 · 部署 Vercel', X.x + 24, X.y + 90, {
+    size: 11, color: C.muted, family: 'Manrope, sans-serif'
+  });
+
+  // metric tiles
+  const metrics = [
+    { v: '2', u: '月', label: '从 0 到 1', c: C.amber },
+    { v: '6', u: '维', label: '诊断维度', c: C.cyan },
+    { v: '85', u: '%', label: '准确率', c: C.lime },
+    { v: '50', u: '+', label: 'GitHub Stars', c: C.rose },
+  ];
+  const my = X.y + 116, mw = (X.w - 48 - 36) / 4;
+  metrics.forEach((m, i) => {
+    const mx = X.x + 24 + i * (mw + 12);
+    ctx.fillStyle = C.bg3;
+    roundRect(mx, my, mw, 56, 4); ctx.fill();
+    text(m.v, mx + 12, my + 12, {
+      size: 26, color: m.c, weight: 700, family: 'Bricolage Grotesque, sans-serif'
+    });
+    const vw = ctx.measureText(m.v).width;
+    text(m.u, mx + 14 + vw, my + 26, { size: 12, color: m.c });
+    text(m.label, mx + 12, my + 40, { size: 9, color: C.dim });
+  });
+
+  // tech stack
+  text('STACK', X.x + 24, X.y + Y.h - 32, {
+    size: 9, color: C.dim, weight: 600
+  });
+  const stack = ['Next.js', 'TypeScript', 'Prisma', 'Vercel AI SDK'];
+  let sx = X.x + 76;
+  stack.forEach((t) => {
+    const tw = ctx.measureText(t).width + 16;
+    ctx.strokeStyle = C.border2; ctx.lineWidth = 1;
+    roundRect(sx, X.y + Y.h - 40, tw, 18, 3); ctx.stroke();
+    text(t, sx + 8, X.y + Y.h - 34, { size: 9, color: C.muted });
+    sx += tw + 6;
+  });
+}
+
+// ===== F. CONTACT (cols 0-3, row 3) =====
+{
+  const X = colSpan(0, 4), Y = rowSpan(3, 1);
+  panel(X.x, X.y, X.w, Y.h, { accent: C.amber });
+
+  text('GET IN TOUCH', X.x + 24, X.y + 30, {
+    size: 18, color: C.text, weight: 700, family: 'Bricolage Grotesque, sans-serif'
+  });
+  text('项目合作 / 招聘机会 / 技术交流 — 欢迎随时联系', X.x + 24, X.y + 56, {
+    size: 12, color: C.muted, family: 'Manrope, sans-serif'
+  });
+
+  // 3 channels inline
+  const chs = [
+    { label: 'GITHUB', value: '@wx-hh', sub: 'github.com/wx-hh', c: C.amber },
+    { label: 'BLOG',   value: '掘金',  sub: 'juejin.cn/...', c: C.cyan },
+    { label: 'EMAIL',  value: 'bei@...',sub: 'mailto', c: C.rose },
+  ];
+  const cy = X.y + Y.h/2 - 18;
+  chs.forEach((ch, i) => {
+    const cx = X.x + 24 + i * (X.w / 4);
+    // dot
+    ctx.fillStyle = ch.c;
+    ctx.beginPath(); ctx.arc(cx, cy - 4, 4, 0, Math.PI*2); ctx.fill();
+    text(ch.label, cx + 14, cy - 10, { size: 9, color: ch.c, weight: 600 });
+    text(ch.value, cx + 14, cy + 2, { size: 14, color: C.text, weight: 600 });
+    text(ch.sub, cx + 14, cy + 22, { size: 10, color: C.dim });
+  });
+}
+
+// ===== G. FOOTER (cols 4-5, row 3) =====
+{
+  const X = colSpan(4, 2), Y = rowSpan(3, 1);
+  panel(X.x, X.y, X.w, Y.h, { fill: 'rgba(19,24,38,0.4)', accent: C.dim });
+
+  text('© 2026', X.x + 24, X.y + 28, {
+    size: 14, color: C.text, weight: 600, family: 'Bricolage Grotesque, sans-serif'
+  });
+  text('北城慌 · 个人主页', X.x + 24, X.y + 50, {
+    size: 11, color: C.muted, family: 'Manrope, sans-serif'
+  });
+  text('Built with Next.js · GSAP · Three.js', X.x + 24, X.y + 66, {
+    size: 9, color: C.dim
+  });
+  text('— Vibe Coding in action', X.x + 24, X.y + 82, {
+    size: 9, color: C.violet, family: 'Bricolage Grotesque, sans-serif', weight: 500
+  });
+}
+
+// ============ SUBTLE GLOWS (ambient data feel) ============
+const glow1 = ctx.createRadialGradient(280, 240, 0, 280, 240, 200);
+glow1.addColorStop(0, 'rgba(245,158,11,0.06)'); glow1.addColorStop(1, 'transparent');
+ctx.fillStyle = glow1; ctx.fillRect(80, 80, 400, 320);
+
+const glow2 = ctx.createRadialGradient(1200, 600, 0, 1200, 600, 240);
+glow2.addColorStop(0, 'rgba(6,182,212,0.05)'); glow2.addColorStop(1, 'transparent');
+ctx.fillStyle = glow2; ctx.fillRect(960, 360, 480, 480);
+
+</script>
+</body>
+</html>
