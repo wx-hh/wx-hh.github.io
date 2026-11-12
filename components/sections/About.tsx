@@ -56,7 +56,9 @@ export default function About() {
               <InfoRow label="所在地" value={personalInfo.location} />
               <InfoRow label="状态" value={personalInfo.status || ""} />
               <InfoRow label="到岗" value={personalInfo.availability || ""} />
-              <InfoRow label="邮箱" value={personalInfo.email || "—"} />
+              {personalInfo.email && (
+                <InfoRow label="邮箱" value={personalInfo.email} />
+              )}
               <InfoRow label="电话" value={personalInfo.phone} />
             </div>
           </div>

@@ -130,6 +130,37 @@ a {
   margin-left: 4px;
 }
 
+/* Loading 帷幕：即使 JS 未加载，也由 CSS 自动退场，不永久遮挡内容 */
+@keyframes curtain-dismiss {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.curtain-fallback {
+  animation: curtain-dismiss 0.6s ease 1.5s forwards;
+}
+
+/* React 成功挂载后（js-ready）才交棒给 framer-motion 的 exit 动画，避免两套淡出叠加。
+   若 JS 被禁用或应用 JS 加载失败，该 class 不会出现，上面的 CSS 兜底依旧生效。 */
+html.js-ready .curtain-fallback {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain-fallback {
+    animation-delay: 0s;
+  }
+}
+
+@media (scripting: none) {
+  .curtain-fallback {
+    animation-delay: 0s;
+  }
+}
+
 /* Reduced motion: 关闭所有装饰动画 */
 @media (prefers-reduced-motion: reduce) {
   *,

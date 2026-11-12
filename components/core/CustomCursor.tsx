@@ -9,8 +9,11 @@ interface CustomCursorProps {
 export default function CustomCursor({ hoverScale = 1.6 }: CustomCursorProps) {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+  // 帧 id 存 ref，循环内持续更新同一份 id，cleanup 才能取消到最新一帧
+  const rafRef = useRef<number | null>(null);
+  // hover 用 ref 而非 state：交互变化不应重建 effect，否则会叠加新的 RAF 循环
+  const hoverRef = useRef(false);
   const [hidden, setHidden] = useState(true);
-  const [hover, setHover] = useState(false);
 
   useEffect(() => {
     // 触屏设备直接禁用
@@ -39,17 +42,16 @@ export default function CustomCursor({ hoverScale = 1.6 }: CustomCursorProps) {
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${ringX - 16}px, ${
           ringY - 16
-        }px, 0) scale(${hover ? hoverScale : 1})`;
+        }px, 0) scale(${hoverRef.current ? hoverScale : 1})`;
       }
-      requestAnimationFrame(animate);
+      rafRef.current = requestAnimationFrame(animate);
     };
 
     const onOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      const isInteractive = !!target.closest(
+      hoverRef.current = !!target.closest(
         'a, button, [role="button"], input, textarea, [data-cursor="hover"]'
       );
-      setHover(isInteractive);
     };
 
     const onLeave = () => setHidden(true);
@@ -59,16 +61,19 @@ export default function CustomCursor({ hoverScale = 1.6 }: CustomCursorProps) {
     document.addEventListener("mouseover", onOver);
     document.addEventListener("mouseleave", onLeave);
     document.addEventListener("mouseenter", onEnter);
-    const raf = requestAnimationFrame(animate);
+    rafRef.current = requestAnimationFrame(animate);
 
     return () => {
       document.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseover", onOver);
       document.removeEventListener("mouseleave", onLeave);
       document.removeEventListener("mouseenter", onEnter);
-      cancelAnimationFrame(raf);
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
     };
-  }, [hover, hoverScale]);
+  }, [hoverScale]);
 
   if (hidden) return null;
 

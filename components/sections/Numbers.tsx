@@ -16,10 +16,11 @@ export default function Numbers() {
   const reduced = useReducedMotion();
 
   useEffect(() => {
+    // 数字文本始终由 SSR 输出终值；这里只做装饰线展开，不改写文本，
+    // 否则 GSAP 计数会把静态终值瞬间打回 0 再数回来（可见闪回）。
     if (!ref.current || reduced) return;
 
     const ctx = gsap.context(() => {
-      const counters = ref.current!.querySelectorAll<HTMLElement>("[data-count]");
       const lines = ref.current!.querySelectorAll<HTMLElement>(".num-line");
 
       gsap.fromTo(
@@ -37,24 +38,6 @@ export default function Numbers() {
           },
         }
       );
-
-      counters.forEach((el) => {
-        const end = parseInt(el.dataset.count || "0", 10);
-        const obj = { v: 0 };
-        gsap.to(obj, {
-          v: end,
-          duration: 2,
-          ease: "expo.out",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 85%",
-            once: true,
-          },
-          onUpdate: () => {
-            el.textContent = Math.floor(obj.v).toLocaleString();
-          },
-        });
-      });
     }, ref);
 
     return () => ctx.revert();
@@ -84,7 +67,9 @@ export default function Numbers() {
                 className={`num-line absolute top-0 left-0 right-0 h-px origin-left bg-gradient-to-r ${s.color}`}
               />
               <div className="font-display font-bold text-4xl md:text-5xl text-amber-500">
-                <span data-count={s.value}>0</span>
+                <span data-count={s.value}>
+                  {s.value.toLocaleString("en-US")}
+                </span>
                 <span className="text-2xl text-stone-500 ml-1">{s.suffix}</span>
               </div>
               <div className="text-sm text-stone-500 mt-2">{s.label}</div>

@@ -40,7 +40,7 @@
 
 **Files**: `components/sections/Numbers.tsx`
 
-- [ ] JSX 中 `<span data-count={s.value}>{s.value.toLocaleString("en-US")}</span>`；GSAP 计数逻辑保留但仅在非 reduced 时覆盖 `textContent`；reduced 分支不修改 DOM 文本。
+- [ ] JSX 中 `<span data-count={s.value}>{s.value.toLocaleString("en-US")}</span>`；**移除 GSAP 数字计数**（独立评审发现「终值 → 0 → 终值」闪回），仅保留 `.num-line` 展开动画；reduced 分支不注册动画、不修改 DOM 文本。
 - [ ] **验证**: 重新 build 后 `out/index.html` 的 4 个计数均为真实值；断言 2 转绿。
 
 ---
@@ -60,8 +60,9 @@
 
 - [ ] 遮罩 className 追加 `curtain-fallback`。
 - [ ] `globals.css` 增加 `@keyframes curtain-dismiss`（`to { opacity: 0; visibility: hidden; pointer-events: none; }`）、`.curtain-fallback` 动画（0.6s ease 1.5s forwards），并在 reduced-motion 与 `scripting: none` 下把 delay 归零。
+- [ ] `Loading.tsx` 的 `useEffect` 给 `<html>` 加 `js-ready`；CSS 用 `html.js-ready .curtain-fallback { animation: none }` 交棒给 framer exit。**不要用 `@media (scripting: enabled)` 无条件关闭兜底**——二轮复评发现这会让「JS 启用但应用 JS 失败」时整页永久遮挡。
 - [ ] JS 的 `setVisible(false)` 与 quote 随机逻辑保持不变。
-- [ ] **验证**: 断言 3 转绿；人工确认 JS 正常时 exit 动画仍工作。
+- [ ] **验证**: 断言 3 转绿（含 `js-ready` 交棒规则与禁用 `scripting:enabled` 的护栏）；推演 JS 正常 / 禁用 / reduced / 应用 JS 失败四种组合遮罩均能退场。
 
 ---
 

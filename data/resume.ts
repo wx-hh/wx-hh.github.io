@@ -17,7 +17,7 @@ export const personalInfo: PersonalInfo = {
   email: "",
   phone: "176****3781",
   github: "https://github.com/wx-hh",
-  blog: "https://juejin.cn/user/your-id",
+  blog: "",
   summary:
     "六年 Web 前端开发经验,专注数据可视化与大屏方向 3 年以上。主导过 3 个百万级数据可视化项目,深度掌握 ECharts 全家桶、echarts-gl、Three.js、Cesium 3D 开发。在前端工程化、性能优化、多端开发领域有完整项目经验。近半年积极实践 Vibe Coding 工作流,独立完成从产品设计到上线的完整 B 端产品。",
   avatar: "/avatar.svg",

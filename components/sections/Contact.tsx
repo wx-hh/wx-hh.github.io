@@ -1,10 +1,11 @@
 "use client";
 
-import { Github, Mail, BookOpen } from "lucide-react";
+import { Github } from "lucide-react";
 import { personalInfo } from "@/data/resume";
 import MagneticButton from "@/components/core/MagneticButton";
 import TextReveal from "@/components/core/TextReveal";
 
+// 真实邮箱与博客地址尚未提供，暂时只展示可用的 GitHub 入口
 const channels = [
   {
     icon: Github,
@@ -12,20 +13,6 @@ const channels = [
     value: "@wx-hh",
     href: personalInfo.github,
     color: "hover:border-amber-500/60",
-  },
-  {
-    icon: BookOpen,
-    label: "Blog",
-    value: "掘金",
-    href: personalInfo.blog,
-    color: "hover:border-emerald-500/60",
-  },
-  {
-    icon: Mail,
-    label: "Email",
-    value: personalInfo.email || "—",
-    href: personalInfo.email ? `mailto:${personalInfo.email}` : "#",
-    color: "hover:border-rose-500/60",
   },
 ];
 
@@ -50,7 +37,7 @@ export default function Contact() {
           如果你有项目合作 / 招聘机会 / 技术交流, 欢迎随时联系.
         </p>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-6 max-w-sm mx-auto">
           {channels.map((c) => {
             const Icon = c.icon;
             return (

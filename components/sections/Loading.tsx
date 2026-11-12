@@ -10,6 +10,8 @@ export default function Loading() {
   const [quote, setQuote] = useState(loaderQuotes[0]);
 
   useEffect(() => {
+    // React 成功 hydrate 的信号：CSS 兜底交棒给 framer 的 exit 动画
+    document.documentElement.classList.add("js-ready");
     // 仅在客户端挂载后再随机, 避免 SSR 与 CSR 文案不一致
     setQuote(loaderQuotes[Math.floor(Math.random() * loaderQuotes.length)]);
     const t = setTimeout(() => setVisible(false), 1500);
@@ -23,7 +25,7 @@ export default function Loading() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: "-100%" }}
           transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[100] bg-ink-900 flex flex-col items-center justify-center"
+          className="fixed inset-0 z-[100] bg-ink-900 flex flex-col items-center justify-center curtain-fallback"
           aria-hidden
         >
           <motion.div
