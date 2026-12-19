@@ -55,7 +55,7 @@ export default function Timeline() {
 
           {experiences.map((e, i) => (
             <div
-              key={e.company}
+              key={e.period}
               className={`relative mb-12 md:w-1/2 ${
                 i % 2 === 0 ? "md:pr-12 md:ml-0" : "md:pl-12 md:ml-auto"
               }`}

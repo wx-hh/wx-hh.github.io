@@ -61,7 +61,7 @@ export const radarData: RadarPoint[] = [
 // 工作经历中的公司名称已做脱敏处理(保留品牌前缀与公司类型, 中间以 * 遮蔽)
 export const experiences: Experience[] = [
   {
-    company: "上海*****有限公司",
+    company: "***有限公司",
     role: "高级前端开发工程师",
     period: "2025.07 - 至今",
     description: "主导 Vibe Coding 独立项目研发,以 AI 辅助编程完成销售过程管理诊断系统从产品设计到上线部署全流程。",
@@ -69,7 +69,7 @@ export const experiences: Experience[] = [
     tech: ["Next.js", "TypeScript", "Prisma", "Vercel AI SDK"],
   },
   {
-    company: "用友******有限公司",
+    company: "***有限公司",
     role: "高级前端开发工程师",
     period: "2024.10 - 2025.05",
     description: "主导 Jeep 小程序 / APP 重构,负责运营活动功能开发与多端适配,持续维护至业务稳定。",
@@ -77,7 +77,7 @@ export const experiences: Experience[] = [
     tech: ["Uni-app", "Vue 2", "微信小程序"],
   },
   {
-    company: "安吉******有限公司",
+    company: "***有限公司",
     role: "前端开发工程师",
     period: "2020.09 - 2024.10",
     description: "主导展厅大屏、HR 数据中心、管理层看板等多个数据可视化项目,负责从 PC、H5 到小程序多端开发,从初级成长为可视化方向主程。",
@@ -165,7 +165,7 @@ export const projects: Project[] = [
   {
     id: 6,
     title: "销售过程管理诊断系统",
-    subtitle: "🤖 Vibe Coding 独立项目 · 2 个月从 0 到 1",
+    subtitle: "Vibe Coding 独立项目 · 2 个月从 0 到 1",
     period: "2025.07 - 至今",
     role: "独立开发者(产品 + 设计 + 全栈)",
     tech: ["Next.js 14", "TypeScript", "Tailwind", "Shadcn/UI", "Prisma", "Vercel AI SDK"],
@@ -184,27 +184,27 @@ export const projects: Project[] = [
 
 export const advantages: Advantage[] = [
   {
-    icon: "🎯",
+    icon: "target",
     title: "数据可视化深耕",
     desc: "主导 3 个百万级可视化项目,ECharts 自定义系列、3D 地图、Canvas 动效领域深度积累",
   },
   {
-    icon: "🚀",
+    icon: "rocket",
     title: "工程化能力",
     desc: "搭建 10+ 项目脚手架,最佳首屏优化案例 8s → 1s,熟悉性能优化全链路",
   },
   {
-    icon: "🤖",
+    icon: "bot",
     title: "Vibe Coding 实践先锋",
     desc: "2 个月从 0 到 1 上线完整产品,擅长 AI 编程工具协作与产品双视角",
   },
   {
-    icon: "📚",
+    icon: "book",
     title: "技术影响力",
     desc: "内部分享 15+ 次,掘金/CSDN 技术文章累计阅读 5w+",
   },
   {
-    icon: "🤝",
+    icon: "handshake",
     title: "跨团队协作",
     desc: "与产品、设计、后端、UED 高效协作,具备带新人经验",
   },

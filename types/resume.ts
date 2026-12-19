@@ -54,8 +54,10 @@ export interface Project {
   gallery?: string[];
 }
 
+export type AdvantageIcon = "target" | "rocket" | "bot" | "book" | "handshake";
+
 export interface Advantage {
-  icon: string;
+  icon: AdvantageIcon;
   title: string;
   desc: string;
 }

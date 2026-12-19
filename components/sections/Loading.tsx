@@ -25,7 +25,7 @@ export default function Loading() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: "-100%" }}
           transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[100] bg-ink-900 flex flex-col items-center justify-center curtain-fallback"
+          className="fixed inset-0 z-[100] bg-[#05070d] flex flex-col items-center justify-center curtain-fallback"
           aria-hidden
         >
           <motion.div

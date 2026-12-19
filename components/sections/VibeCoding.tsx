@@ -1,15 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { Sparkles, Check, ArrowUpRight } from "lucide-react";
 
 const fakeTerminal = [
   { type: "user", text: "帮我做一个销售诊断系统" },
-  { type: "ai", text: "✓ 已生成产品需求文档 (PRD.md)" },
-  { type: "ai", text: "✓ 已搭建 Next.js + Prisma 项目脚手架" },
+  { type: "ai", text: "已生成产品需求文档 (PRD.md)" },
+  { type: "ai", text: "已搭建 Next.js + Prisma 项目脚手架" },
   { type: "user", text: "加一个 AI 报告生成模块" },
-  { type: "ai", text: "✓ 集成 Vercel AI SDK, 6 大诊断维度已就绪" },
-  { type: "ai", text: "✓ 部署成功 · v1.0.0 live" },
+  { type: "ai", text: "集成 Vercel AI SDK, 6 大诊断维度已就绪" },
+  { type: "ai", text: "部署成功 · v1.0.0 live" },
 ];
 
 const vibeStats = [
@@ -22,7 +22,7 @@ export default function VibeCoding() {
   return (
     <section
       id="vibe"
-      className="relative py-32 px-4 bg-ink-900"
+      className="relative py-32 px-4"
     >
       <div className="container mx-auto max-w-6xl">
         <div className="flex items-baseline gap-4 mb-4">
@@ -60,14 +60,20 @@ export default function VibeCoding() {
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.1 * i }}
-                  className={
+                  className={`flex items-start gap-2 ${
                     line.type === "user" ? "text-amber-500" : "text-stone-300"
-                  }
+                  }`}
                 >
-                  <span className="text-stone-600 mr-2">
-                    {line.type === "user" ? "$" : "▸"}
-                  </span>
-                  {line.text}
+                  {line.type === "user" ? (
+                    <span className="text-stone-600 shrink-0">$</span>
+                  ) : (
+                    <Check
+                      size={15}
+                      className="text-emerald-500 shrink-0 mt-0.5"
+                      aria-hidden
+                    />
+                  )}
+                  <span>{line.text}</span>
                 </motion.div>
               ))}
               <motion.span
@@ -106,9 +112,14 @@ export default function VibeCoding() {
               href="https://github.com/wx-hh"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-rose-500/40 text-rose-500 hover:bg-rose-500 hover:text-ink-900 transition-colors font-mono text-sm"
+              className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-rose-500/40 text-rose-500 hover:bg-rose-500 hover:text-ink-900 transition-colors font-mono text-sm"
             >
-              查看 GitHub →
+              查看 GitHub
+              <ArrowUpRight
+                size={16}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden
+              />
             </a>
           </div>
         </div>

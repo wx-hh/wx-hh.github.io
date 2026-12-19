@@ -72,7 +72,7 @@ export default function Skills() {
                   initial={{ width: 0 }}
                   whileInView={{ width: `${s.level}%` }}
                   viewport={{ once: true }}
-                  transition={{ duration: 1.2, ease: "expo.out" }}
+                  transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
                   className="h-full bg-gradient-to-r from-amber-500 to-amber-400 group-hover:from-emerald-500 group-hover:to-emerald-400 transition-colors"
                 />
               </div>

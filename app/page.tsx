@@ -11,10 +11,12 @@ import Advantages from "@/components/sections/Advantages";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
 import SectionDivider from "@/components/core/SectionDivider";
+import SiteBackground from "@/components/core/SiteBackground";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-ink-900 text-stone-100">
+    <main className="relative min-h-screen overflow-x-hidden bg-[#05070d] text-stone-100">
+      <SiteBackground />
       <Loading />
       <Navbar />
 

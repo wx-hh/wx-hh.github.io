@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { Bot, ChevronRight } from "lucide-react";
 import { projects } from "@/data/resume";
 
 type Filter = "all" | "featured";
@@ -64,8 +65,9 @@ export default function Projects() {
 
               {/* Vibe 标签 */}
               {p.isVibe && (
-                <div className="inline-block px-3 py-1 rounded-full text-xs font-mono bg-rose-500/10 text-rose-500 border border-rose-500/30 mb-4">
-                  🤖 VIBE CODING
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-rose-500/10 text-rose-500 border border-rose-500/30 mb-4">
+                  <Bot size={13} aria-hidden />
+                  VIBE CODING
                 </div>
               )}
 
@@ -89,7 +91,11 @@ export default function Projects() {
                     key={idx}
                     className="text-sm text-stone-300 flex items-start gap-2"
                   >
-                    <span className="text-amber-500 mt-1">▸</span>
+                    <ChevronRight
+                      size={15}
+                      className="text-amber-500 mt-1 shrink-0"
+                      aria-hidden
+                    />
                     <span>{h}</span>
                   </li>
                 ))}

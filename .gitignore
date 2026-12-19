@@ -39,3 +39,5 @@ next-env.d.ts
 /.workbuddy/
 /.impeccable/
 /.backup-workspace-*/
+# stale build cache moved aside during sandbox runs
+/.next-stale*/

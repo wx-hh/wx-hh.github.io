@@ -2,13 +2,13 @@
 
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowRight, Mail } from "lucide-react";
 import { personalInfo } from "@/data/resume";
 import TextReveal from "@/components/core/TextReveal";
 import MagneticButton from "@/components/core/MagneticButton";
 import { useReducedMotion } from "@/lib/motion";
 
-const HeroScene = dynamic(() => import("@/components/effects/HeroScene"), {
+const SkillSphere = dynamic(() => import("@/components/effects/SkillSphere"), {
   ssr: false,
 });
 
@@ -20,9 +20,9 @@ export default function Hero() {
       id="hero"
       className="relative min-h-screen flex items-center justify-center px-4 pt-20 overflow-hidden"
     >
-      <HeroScene />
+      <SkillSphere />
 
-      <div className="container mx-auto max-w-6xl relative z-10">
+      <div className="container mx-auto max-w-6xl relative z-10 pointer-events-none">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -70,22 +70,34 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 2.8 }}
-            className="flex flex-wrap items-center justify-center gap-4"
+            className="flex flex-wrap items-center justify-center gap-4 pointer-events-auto"
           >
             <MagneticButton
               as="a"
               href="#projects"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-amber-500 text-ink-900 font-semibold hover:bg-amber-400 transition-colors"
+              className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-amber-500 text-ink-900 font-semibold hover:bg-amber-400 transition-colors"
               strength={0.25}
             >
-              查看作品 →
+              查看作品
+              <ArrowRight
+                size={18}
+                strokeWidth={2.25}
+                className="transition-transform duration-300 ease-out group-hover:translate-x-1"
+                aria-hidden
+              />
             </MagneticButton>
             <MagneticButton
               as="a"
               href="#contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-stone-700 text-stone-300 hover:border-emerald-500 hover:text-emerald-500 transition-colors"
+              className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-stone-700 text-stone-300 hover:border-emerald-500 hover:text-emerald-500 transition-colors"
               strength={0.25}
             >
+              <Mail
+                size={17}
+                strokeWidth={2}
+                className="transition-transform duration-300 ease-out group-hover:-translate-y-0.5"
+                aria-hidden
+              />
               联系我
             </MagneticButton>
           </motion.div>
@@ -101,7 +113,7 @@ export default function Hero() {
               opacity: { delay: 3.2 },
               y: { duration: 2, repeat: Infinity },
             }}
-            className="absolute bottom-8 left-1/2 -translate-x-1/2 text-stone-500 hover:text-amber-500 transition-colors"
+            className="pointer-events-auto absolute bottom-8 left-1/2 -translate-x-1/2 text-stone-500 hover:text-amber-500 transition-colors"
             aria-label="向下滚动"
           >
             <ArrowDown size={24} />
